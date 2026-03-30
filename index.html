@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العدالة المناخية - الأردن</title>
+    
+    <!-- خط تجوال من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات Tailwind المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#030712'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #030712; color: #e2e8f0; overflow-x: hidden; }
+        
+        /* الرسوم المتحركة (Animations) */
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        .animate-marquee { display: inline-block; animation: marquee 40s linear infinite; }
+        
+        .glass-header { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+        
+        @keyframes blob { 0% { transform: translate(0px, 0px) scale(1); } 50% { transform: translate(30px, -50px) scale(1.1); } 100% { transform: translate(0px, 0px) scale(1); } }
+        .animate-blob { animation: blob 15s infinite alternate ease-in-out; }
+        
+        @keyframes fadeInScale { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+        .animate-fade-in-scale { animation: fadeInScale 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in-up { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        /* التنسيقات الإضافية */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .text-glow { text-shadow: 0 0 30px rgba(52, 211, 153, 0.6); }
+        
+        /* فئات البطاقات الزجاجية (Glassmorphism) */
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            border-radius: 2.5rem;
+        }
+        .glass-card:hover { background-color: rgba(255, 255, 255, 0.06); }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         شاشة التحميل (Splash Screen)
+    ========================================== -->
+    <div id="splash-screen" class="fixed inset-0 z-50 bg-[#030712] flex items-center justify-center relative overflow-hidden text-slate-200">
+        <!-- تأثيرات الخلفية الزجاجية للشاشة الافتتاحية -->
+        <div class="absolute top-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-emerald-600/20 blur-[120px] animate-blob mix-blend-screen"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-[60vw] h-[60vw] rounded-full bg-cyan-800/20 blur-[150px] animate-blob mix-blend-screen" style="animation-delay: 3s;"></div>
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
+        
+        <div class="z-10 flex flex-col items-center text-center animate-fade-in-scale px-4">
+            <div class="w-28 h-28 bg-gradient-to-br from-emerald-400 to-cyan-500 rounded-full flex items-center justify-center mb-8 shadow-[0_0_50px_rgba(52,211,153,0.4)] animate-pulse">
+                <i data-lucide="globe" class="text-slate-900 w-16 h-16" stroke-width="1.5"></i>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black mb-4 tracking-tight text-white">
+                العدالة المناخية <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-cyan-300 text-glow">الأردن</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-400 max-w-2xl font-medium mb-12">
+                منصة وطنية رائدة لمحاكاة البيئة وتحليل البيانات المناخية.
+            </p>
+            
+            <div class="bg-white/5 backdrop-blur-xl border border-white/10 px-8 py-4 rounded-3xl shadow-2xl">
+                <p class="text-sm text-slate-400 mb-1 uppercase tracking-widest">تم التصميم والتطوير بكل فخر بواسطة</p>
+                <p class="text-2xl font-black text-emerald-400 drop-shadow-md">معاذ الخوالدة</p>
+            </div>
+
+            <div class="mt-16 flex flex-col items-center gap-4">
+                <div class="w-12 h-12 border-4 border-emerald-500/30 border-t-emerald-400 rounded-full animate-spin"></div>
+                <span class="text-sm font-bold text-slate-500 tracking-widest uppercase">جاري التحميل...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         المحتوى الرئيسي (Main App) - مخفي افتراضياً
+    ========================================== -->
+    <div id="main-app" class="hidden min-h-screen transition-colors duration-500 relative overflow-x-hidden bg-[#030712] text-slate-200">
+        
+        <!-- خلفية زجاجية متحركة للتطبيق -->
+        <div class="fixed inset-0 pointer-events-none z-[-10] overflow-hidden bg-[#030712]">
+            <div class="absolute top-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-emerald-600/15 blur-[120px] animate-blob mix-blend-screen"></div>
+            <div class="absolute top-[30%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-cyan-600/10 blur-[130px] animate-blob mix-blend-screen" style="animation-delay: 3s;"></div>
+            <div class="absolute bottom-[-20%] right-[20%] w-[60vw] h-[60vw] rounded-full bg-blue-800/15 blur-[150px] animate-blob mix-blend-screen" style="animation-delay: 6s;"></div>
+            <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
+        </div>
+
+        <!-- شريط الأخبار -->
+        <div class="bg-emerald-950/80 backdrop-blur-md text-emerald-100 py-2 flex items-center dir-ltr text-xs md:text-sm border-b border-white/10 relative z-40">
+            <div class="bg-emerald-600 px-4 py-1 mx-2 font-bold rounded-full whitespace-nowrap text-white">نبض الأردن</div>
+            <div class="whitespace-nowrap animate-marquee flex-1 w-full font-medium" dir="rtl">
+                <span class="mx-4" id="news-ticker"></span>
+            </div>
+        </div>
+
+        <!-- شريط التنقل الزجاجي -->
+        <header class="sticky top-6 z-40 mx-4 md:mx-auto max-w-7xl rounded-full border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] transition-all glass-header bg-white/[0.02]">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <div class="bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-900 p-2.5 rounded-2xl shadow-[0_0_20px_rgba(52,211,153,0.4)]">
+                        <i data-lucide="leaf" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-xl tracking-tight text-white">العدالة المناخية</h1>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">النسخة الموسعة | الأردن</p>
+                    </div>
+                </div>
+                
+                <nav class="hidden lg:flex gap-8 font-semibold text-sm items-center">
+                    <a href="#dashboard" class="text-slate-300 hover:text-white transition-colors">لوحة القيادة</a>
+                    <a href="#emissions" class="text-slate-300 hover:text-white transition-colors">تحليل الانبعاثات</a>
+                    <a href="#solutions" class="text-slate-300 hover:text-white transition-colors">بنك الحلول</a>
+                    <a href="#calculator" class="text-slate-300 hover:text-white transition-colors">الحاسبة والاختبار</a>
+                    <a href="#partners" class="text-slate-300 hover:text-white transition-colors">الشركاء</a>
+                    <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full border border-white/20">
+                        <i data-lucide="star" id="nav-level-icon" class="w-4 h-4 text-slate-400"></i>
+                        <span class="text-white text-xs font-bold"><span id="nav-xp">0</span> نقطة</span>
+                    </div>
+                </nav>
+
+                <button class="lg:hidden p-2 text-white" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+            
+            <!-- قائمة الجوال -->
+            <div id="mobile-menu" class="hidden lg:hidden p-6 border-t border-white/10 bg-slate-950/90 backdrop-blur-3xl absolute w-full right-0 rounded-b-3xl animate-fade-in-up">
+                <div class="flex flex-col gap-6 font-semibold text-lg">
+                    <a href="#dashboard" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-emerald-400">لوحة القيادة</a>
+                    <a href="#emissions" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-emerald-400">تحليل الانبعاثات</a>
+                    <a href="#solutions" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-emerald-400">بنك الحلول</a>
+                    <a href="#calculator" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-emerald-400">الحاسبة والاختبار</a>
+                    <a href="#partners" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-emerald-400">شركاء التغيير</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-4 py-12 space-y-32 relative z-10">
+            
+            <!-- قسم البطل والمحاكاة الحية -->
+            <section class="text-center pt-10 pb-20">
+                <div class="inline-flex items-center gap-3 py-2 px-5 rounded-full bg-emerald-500/10 text-emerald-300 text-sm font-bold border border-emerald-500/20 mb-8 animate-pulse">
+                    <i data-lucide="activity-square" class="w-4 h-4"></i> منصة معاذ المناخية
+                </div>
+                <h2 class="text-5xl md:text-7xl lg:text-8xl font-black leading-[1.2] tracking-tight text-white mb-6">
+                    مستقبل <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-300 to-cyan-300 text-glow">الأردن</span> البيئي
+                </h2>
+                <p class="text-lg md:text-xl leading-relaxed max-w-3xl mx-auto font-medium text-slate-400 mb-12">
+                    منصة محاكاة حية مدعومة بآلاف نقاط البيانات، تهدف لتعزيز الشفافية ونشر الوعي حول أزمة المياه والحرارة والانبعاثات في المملكة. نحن نبني جيلاً واعياً ومستعداً للتحرك.
+                </p>
+                
+                <!-- العدادات الحية -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10 w-full mb-16 text-right">
+                    <div class="bg-white/5 backdrop-blur-2xl border border-rose-500/30 p-6 rounded-[2rem] shadow-lg flex items-center justify-between group">
+                        <div>
+                            <p class="text-xs text-rose-300 font-bold mb-1 uppercase tracking-widest">تراجع البحر الميت (مُحاكى)</p>
+                            <div class="text-3xl font-black text-white font-mono"><span id="dead-sea-val">0.0</span> <span class="text-sm text-rose-400">ملم (منذ دخولك)</span></div>
+                        </div>
+                        <i data-lucide="activity" class="text-rose-500 animate-pulse w-9 h-9"></i>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-2xl border border-amber-500/30 p-6 rounded-[2rem] shadow-lg flex items-center justify-between group">
+                        <div>
+                            <p class="text-xs text-amber-300 font-bold mb-1 uppercase tracking-widest">انبعاثات وطنية (مُحاكاة)</p>
+                            <div class="text-3xl font-black text-white font-mono"><span id="carbon-val">0.00</span> <span class="text-sm text-amber-400">طن CO2</span></div>
+                        </div>
+                        <i data-lucide="factory" class="text-amber-500 animate-pulse w-9 h-9"></i>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-2xl border border-cyan-500/30 p-6 rounded-[2rem] shadow-lg flex items-center justify-between group">
+                        <div>
+                            <p class="text-xs text-cyan-300 font-bold mb-1 uppercase tracking-widest">جودة الهواء (عمان)</p>
+                            <div class="text-3xl font-black text-white font-mono">65 <span class="text-sm text-cyan-400">AQI (جيد)</span></div>
+                        </div>
+                        <i data-lucide="cloud-fog" class="text-cyan-500 animate-pulse w-9 h-9"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- تحليل الانبعاثات -->
+            <section id="emissions" class="p-10 md:p-16 rounded-[4rem] relative overflow-hidden glass-card">
+                <div class="absolute top-0 right-0 w-[40%] h-full bg-gradient-to-l from-amber-500/10 to-transparent pointer-events-none"></div>
+                <div class="flex flex-col lg:flex-row gap-16 relative z-10">
+                    <div class="flex-1 space-y-6">
+                        <h3 class="text-4xl font-black text-white flex items-center gap-4">
+                            <i data-lucide="bar-chart-3" class="text-amber-400 w-10 h-10"></i> بصمتنا الكربونية الوطنية
+                        </h3>
+                        <p class="text-lg leading-relaxed font-medium text-slate-400">
+                            أين تكمن المشكلة الحقيقية؟ يمثل قطاع الطاقة (توليد الكهرباء) العبء الأكبر في انبعاثات الأردن، يليه قطاع النقل بسبب الاعتماد الكبير على المركبات الخاصة والمحروقات.
+                        </p>
+                        <div class="pt-4 space-y-6" id="emissions-container">
+                            <!-- سيتم حقنه بواسطة JavaScript -->
+                        </div>
+                    </div>
+                    <div class="flex-1 flex items-center justify-center">
+                        <div class="w-full max-w-sm aspect-square rounded-full border-[16px] border-white/5 relative flex items-center justify-center shadow-[0_0_50px_rgba(251,191,36,0.15)]">
+                            <div class="text-center">
+                                <div class="text-6xl font-black text-white mb-2">30M</div>
+                                <div class="text-sm font-bold text-amber-400 uppercase tracking-widest">طن من مكافئ CO2 سنوياً</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- بنك المؤشرات الموسع -->
+            <section id="dashboard" class="space-y-12">
+                <div class="text-center space-y-6">
+                    <h3 class="text-4xl md:text-5xl font-extrabold text-white">البنك المركزي للمعلومات البيئية</h3>
+                    <p class="max-w-2xl mx-auto text-lg text-slate-400">بيانات موثوقة تعكس الواقع القاسي الذي يستوجب تدخلاً عاجلاً.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6" id="facts-container">
+                    <!-- سيتم حقنه بواسطة JavaScript -->
+                </div>
+            </section>
+
+            <!-- التلعيب والتفاعل (Gamification System) -->
+            <section id="gamification" class="p-10 md:p-16 rounded-[4rem] relative overflow-hidden glass-card">
+                <div class="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 mix-blend-overlay"></div>
+                <div class="flex flex-col lg:flex-row gap-12 items-center relative z-10">
+                    
+                    <!-- بطاقة اللاعب -->
+                    <div class="w-full lg:w-1/3 bg-slate-900/60 p-8 rounded-[3rem] border border-white/10 shadow-inner text-center">
+                        <div id="level-icon-bg" class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-slate-500 to-slate-800 flex items-center justify-center border-4 border-white/10 shadow-xl mb-4">
+                            <i data-lucide="leaf" id="level-icon-main" class="text-white drop-shadow-md w-10 h-10"></i>
+                        </div>
+                        <h4 class="text-2xl font-black text-white mb-1">المستوى: <span id="level-title">مبتدئ</span></h4>
+                        <p class="text-sm font-bold text-slate-400 mb-6">نقاط الخبرة (XP): <span id="card-xp">0</span></p>
+                        <div class="h-3 bg-white/10 rounded-full overflow-hidden w-full max-w-xs mx-auto">
+                            <div id="xp-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width: 0%;"></div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-4">اجمع 500 نقطة لتصبح بطلاً مناخياً!</p>
+                    </div>
+
+                    <!-- تحدي اليوم -->
+                    <div class="w-full lg:w-2/3 space-y-6">
+                        <h3 class="text-4xl font-black text-white flex items-center gap-4">
+                            <i data-lucide="target" class="text-emerald-400 w-10 h-10"></i> تحديات إنقاذ البيئة
+                        </h3>
+                        <p class="text-lg font-medium text-slate-400">العدالة المناخية تبدأ بأفعال صغيرة. أنجز التحدي اليومي لرفع مستواك وفتح إنجازات جديدة.</p>
+                        
+                        <div id="challenge-card" class="p-8 rounded-[2rem] border mt-6 flex flex-col md:flex-row items-center justify-between gap-6 transition-all bg-white/5 border-white/10">
+                            <div>
+                                <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-2 block">مهمة اليوم (<span id="challenge-xp"></span> نقطة)</span>
+                                <p id="challenge-text" class="text-xl font-bold text-white"></p>
+                            </div>
+                            <button 
+                                id="btn-complete-challenge"
+                                onclick="completeChallenge()"
+                                class="px-8 py-4 rounded-2xl font-black text-lg shrink-0 transition-all bg-gradient-to-r from-emerald-500 to-cyan-600 text-white hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:-translate-y-1"
+                            >
+                                أنجزت المهمة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- بنك الحلول الذكي -->
+            <section id="solutions" class="space-y-12">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-10 border-b pb-8 border-white/10">
+                    <div>
+                        <h3 class="text-4xl md:text-5xl font-extrabold mb-4 text-white">موسوعة الحلول المبتكرة</h3>
+                        <p class="text-lg text-slate-400">آلاف الأفكار والمشاريع التي يمكن تبنيها لتحقيق التكيف والمرونة.</p>
+                    </div>
+                    <div id="filter-buttons" class="flex gap-2 mt-8 md:mt-0 overflow-x-auto pb-4 w-full md:w-auto hide-scrollbar">
+                        <!-- سيتم حقنه بواسطة JavaScript -->
+                    </div>
+                </div>
+
+                <div id="solutions-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- سيتم حقنه بواسطة JavaScript -->
+                </div>
+            </section>
+
+            <!-- الأدوات التفاعلية (الحاسبة والاختبار) -->
+            <section id="calculator" class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- حاسبة البصمة -->
+                <div class="p-10 md:p-12 rounded-[3rem] glass-card relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px]"></div>
+                    <h3 class="text-3xl font-extrabold mb-4 flex items-center gap-4 text-white relative z-10">
+                        <i data-lucide="calculator" class="text-cyan-400 drop-shadow-[0_0_15px_rgba(34,211,238,0.6)] w-9 h-9"></i> حاسبة البصمة البيئية
+                    </h3>
+                    <p class="text-sm mb-10 font-medium text-slate-400 relative z-10">قم بتقييم تأثير نمط حياتك. الأرقام لغايات التوعية وقياس الوعي الفردي وقابلة للمقارنة.</p>
+                    
+                    <div class="space-y-8 relative z-10">
+                        <div>
+                            <label class="block text-sm font-bold mb-3 text-slate-200">استهلاك وقود السيارة (لتر/شهر)</label>
+                            <input type="range" min="0" max="300" step="10" value="0" id="calc-transport" class="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-cyan-400" oninput="document.getElementById('val-transport').innerText = this.value + ' لتر'" />
+                            <div class="text-left text-sm font-mono font-bold text-cyan-400 mt-2" id="val-transport">0 لتر</div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold mb-3 text-slate-200">فاتورة الكهرباء التقريبية (دينار/شهر)</label>
+                            <input type="range" min="0" max="200" step="5" value="0" id="calc-electricity" class="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-amber-400" oninput="document.getElementById('val-electricity').innerText = this.value + ' دينار'" />
+                            <div class="text-left text-sm font-mono font-bold text-amber-400 mt-2" id="val-electricity">0 دينار</div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold mb-2 text-slate-300">النفايات (أكياس/أسبوع)</label>
+                                <input type="number" min="0" value="0" id="calc-waste" class="w-full p-3 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 bg-white/5 border border-white/10 text-white font-mono text-center" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold mb-2 text-slate-300">رحلات طيران (سنوياً)</label>
+                                <input type="number" min="0" value="0" id="calc-flights" class="w-full p-3 rounded-xl outline-none focus:ring-2 focus:ring-cyan-500 bg-white/5 border border-white/10 text-white font-mono text-center" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold mb-3 text-slate-200">النظام الغذائي الغالب</label>
+                            <select id="calc-diet" class="w-full p-4 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 bg-white/5 border border-white/10 text-slate-300 appearance-none">
+                                <option value="meat" class="bg-slate-900">يعتمد بشدة على اللحوم الحمراء</option>
+                                <option value="mixed" class="bg-slate-900" selected>متوازن (لحوم، دجاج، نباتي)</option>
+                                <option value="vegan" class="bg-slate-900">نباتي / قليل اللحوم جداً</option>
+                            </select>
+                        </div>
+
+                        <button onclick="calculateFootprint()" class="w-full py-5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-2xl font-black transition-all shadow-[0_0_20px_rgba(8,145,178,0.4)] hover:shadow-[0_0_30px_rgba(8,145,178,0.6)] mt-6 text-lg tracking-wide">
+                            احسب النتيجة الإجمالية
+                        </button>
+
+                        <!-- النتيجة ستظهر هنا -->
+                        <div id="calc-result" class="hidden mt-8 p-8 bg-white/5 backdrop-blur-md rounded-3xl border border-white/20 text-center animate-fade-in-up shadow-inner relative overflow-hidden">
+                            <!-- سيتم حقنه -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الاختبار -->
+                <div class="p-10 md:p-12 rounded-[3rem] flex flex-col glass-card relative overflow-hidden">
+                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full blur-[80px]"></div>
+                    <h3 class="text-3xl font-extrabold mb-4 flex items-center gap-4 text-white relative z-10">
+                        <i data-lucide="book-open" class="text-purple-400 drop-shadow-[0_0_15px_rgba(192,132,252,0.6)] w-9 h-9"></i> تحدي المعرفة الوطني
+                    </h3>
+                    <p class="text-sm mb-10 font-medium text-slate-400 relative z-10">قمنا بسحب 3 أسئلة عشوائية من بنك الأسئلة لاختبار وعيك المناخي. هل أنت مستعد؟</p>
+                    
+                    <div id="quiz-container" class="space-y-8 flex-1 flex flex-col justify-center relative z-10">
+                        <!-- سيتم حقنه -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- الشركاء -->
+            <section id="partners" class="space-y-16 py-12 relative">
+                <div class="text-center space-y-6">
+                    <h3 class="text-4xl md:text-5xl font-extrabold flex items-center justify-center gap-4 text-white">
+                        <i data-lucide="globe" class="text-blue-400 drop-shadow-[0_0_15px_rgba(96,165,250,0.6)] w-10 h-10"></i> شركاء التغيير والعدالة
+                    </h3>
+                    <p class="max-w-2xl mx-auto text-lg text-slate-400">العمل المناخي هو جهد جماعي. تعرف على المؤسسات المحلية والدولية.</p>
+                </div>
+                <div id="partners-container" class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+                    <!-- سيتم حقنه -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- الفوتر -->
+        <footer class="bg-[#02040a]/80 backdrop-blur-2xl border-t border-white/10 py-20 mt-32 relative z-10 shadow-[0_-20px_50px_rgba(0,0,0,0.5)] text-center px-6">
+            <div class="w-20 h-20 bg-gradient-to-br from-emerald-400 to-cyan-500 rounded-3xl mx-auto flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(52,211,153,0.3)]">
+                <i data-lucide="globe" class="text-slate-900 w-10 h-10" stroke-width="2"></i>
+            </div>
+            <h2 class="text-3xl font-black text-white mb-4">المنصة الوطنية للمحاكاة البيئية</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto font-medium mb-12">بنيت هذه المنصة لاستيعاب آلاف نقاط البيانات وتحليلها بشكل فوري لتقديم صورة شاملة ودقيقة عن التحديات المناخية التي تواجه الأردن، بهدف بناء جيل واعٍ ومستعد للمستقبل.</p>
+            
+            <div class="inline-block px-10 py-5 rounded-3xl border shadow-2xl bg-white/5 border-white/10 backdrop-blur-md mb-8">
+                <p class="text-emerald-400 font-black text-xl tracking-wide drop-shadow-md">
+                تم التصميم والتطوير بكل فخر بواسطة: <span class="text-white">معاذ الخوالدة</span>
+                </p>
+            </div>
+            
+            <div class="flex justify-center flex-wrap gap-6 mt-4 opacity-40 text-xs font-bold uppercase tracking-widest text-white">
+                <span>بيانات محدثة محاكاة 2026</span> • 
+                <span>هيكلية بيانات ضخمة (Data-Driven)</span> • 
+                <span>نظام التلعيب النشط</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==========================================
+         JavaScript Logic
+    ========================================== -->
+    <script>
+        // 1. البيانات
+        const JOR_FACTS = [
+            { id: 1, title: 'الفقر المائي المدقع', value: 'الثاني عالمياً', desc: 'حصة الفرد تقل عن 90 م³ سنوياً، مقابل 500 م³ كخط للفقر المائي.', icon: 'droplets', color: 'text-cyan-400', gradient: 'from-cyan-500 to-blue-600' },
+            { id: 2, title: 'تسارع الاحترار', value: '+1.5°C إلى +2.5°C', desc: 'معدل الاحترار في الأردن أسرع بـ 1.5 مرة من المتوسط العالمي.', icon: 'thermometer-sun', color: 'text-rose-400', gradient: 'from-rose-500 to-orange-600' },
+            { id: 3, title: 'تآكل البحر الميت', value: '-1.2 متر/سنة', desc: 'فقد البحر الميت ثلث مساحته السطحية خلال العقود الثلاثة الماضية.', icon: 'activity', color: 'text-orange-400', gradient: 'from-orange-500 to-amber-600' },
+            { id: 4, title: 'طفرة الطاقة النظيفة', value: '29% كهرباء', desc: 'قفزة نوعية في توليد الكهرباء من الشمس والرياح.', icon: 'sun', color: 'text-amber-300', gradient: 'from-amber-400 to-yellow-600' },
+            { id: 5, title: 'هشاشة الغطاء الحرجي', value: '< 1%', desc: 'تتعرض الغابات لاعتداءات وحرائق تضاعفت وتيرتها مع الجفاف.', icon: 'tree-pine', color: 'text-emerald-400', gradient: 'from-emerald-400 to-green-600' },
+            { id: 6, title: 'تبخر الأمطار', value: '92.5%', desc: 'تتبخر الغالبية العظمى من مياه الأمطار الشحيحة أصلاً.', icon: 'cloud-rain', color: 'text-sky-300', gradient: 'from-sky-400 to-indigo-600' },
+            { id: 7, title: 'عجز المياه الجوفية', value: '160% ضخ', desc: 'يتم استخراج المياه الجوفية بأكثر من ضعف قدرتها على التجدد.', icon: 'alert-triangle', color: 'text-red-500', gradient: 'from-red-500 to-rose-700' },
+            { id: 8, title: 'الأمن الغذائي', value: '85% استيراد', desc: 'يستورد الأردن معظم احتياجاته الغذائية، مما يجعله عرضة لتقلبات المناخ.', icon: 'target', color: 'text-teal-400', gradient: 'from-teal-400 to-emerald-600' },
+            { id: 9, title: 'اللاجئون والموارد', value: '+20% ضغط', desc: 'استضافة الأردن لملايين اللاجئين زاد الطلب على المياه.', icon: 'users', color: 'text-purple-400', gradient: 'from-purple-500 to-pink-600' },
+            { id: 10, title: 'الفيضانات الوميضية', value: 'خطر مستمر', desc: 'تغير أنماط الهطول إلى أمطار فجائية غزيرة أدى لتشكل سيول مدمرة.', icon: 'cloud-fog', color: 'text-slate-400', gradient: 'from-slate-400 to-gray-600' },
+        ];
+
+        const EMISSIONS_DATA = [
+            { sector: 'قطاع الطاقة والكهرباء', value: 73, color: 'bg-amber-400', icon: 'zap', textColor: 'text-amber-400' },
+            { sector: 'النقل والمواصلات', value: 16, color: 'bg-rose-400', icon: 'car', textColor: 'text-rose-400' },
+            { sector: 'العمليات الصناعية', value: 6, color: 'bg-slate-400', icon: 'factory', textColor: 'text-slate-400' },
+            { sector: 'النفايات والزراعة', value: 5, color: 'bg-emerald-400', icon: 'leaf', textColor: 'text-emerald-400' },
+        ];
+
+        const SOLUTIONS = [
+            { category: 'مياه', title: 'أنظمة الحصاد المائي', desc: 'توسيع إنشاء الآبار لتجميع مياه الأمطار في المنازل.', impact: 'عالي', cost: 'متوسط' },
+            { category: 'طاقة', title: 'الطاقة الشمسية اللامركزية', desc: 'دعم تركيب أنظمة الخلايا الشمسية لتقليل الانبعاثات.', impact: 'عالي جداً', cost: 'عالي' },
+            { category: 'زراعة', title: 'الزراعة المائية والعمودية', desc: 'تبني تقنيات الزراعة بدون تربة وتقليل الاستهلاك.', impact: 'عالي', cost: 'عالي' },
+            { category: 'سياسات', title: 'صناديق العدالة المناخية', desc: 'تأسيس صناديق لدعم الفئات الأكثر هشاشة.', impact: 'متوسط', cost: 'منخفض' },
+            { category: 'نفايات', title: 'تحويل النفايات لغاز حيوي', desc: 'استخراج غاز الميثان من النفايات (مشروع الغباوي).', impact: 'عالي', cost: 'عالي' },
+            { category: 'مدن', title: 'الغابات الصغيرة', desc: 'زراعة غابات حضرية فائقة الكثافة لخفض درجات الحرارة.', impact: 'متوسط', cost: 'متوسط' },
+            { category: 'زراعة', title: 'إحياء البذور البلدية', desc: 'العودة لاستخدام البذور المحلية الأصيلة المقاومة للجفاف.', impact: 'عالي', cost: 'منخفض' },
+            { category: 'نقل', title: 'حافلات التردد السريع', desc: 'توسيع شبكات النقل العام لتقليل استخدام المركبات.', impact: 'عالي جداً', cost: 'عالي جداً' },
+        ];
+
+        const QUIZ_BANK = [
+            { q: 'ما هو المورد الطبيعي الأكثر استنزافاً في الأردن؟', options: ['المعادن', 'المياه الجوفية', 'الغاز الطبيعي', 'الصخر الزيتي'], answer: 1 },
+            { q: 'كم تبلغ النسبة التقريبية لتبخر مياه الأمطار في الأردن؟', options: ['50%', '70%', '92%', '99%'], answer: 2 },
+            { q: 'أي القطاعات يصدر أكبر نسبة من الغازات الدفيئة في الأردن؟', options: ['النفايات', 'الزراعة', 'الطاقة', 'الصناعة'], answer: 2 },
+            { q: 'متى صادق الأردن رسمياً على اتفاقية باريس للمناخ؟', options: ['1992', '2005', '2016', '2022'], answer: 2 },
+            { q: 'الحل الأفضل لمواجهة الجفاف في البادية الأردنية هو؟', options: ['الاستيراد', 'المحميات الرعوية', 'الري الاصطناعي', 'تقليل الماشية'], answer: 1 }
+        ];
+
+        const DAILY_CHALLENGES = [
+            { id: 1, text: "تحدي المياه: أغلق صنبور المياه تماماً أثناء تنظيف أسنانك اليوم.", xp: 50 },
+            { id: 2, text: "تحدي البلاستيك: استخدم حقيبة تسوق قماشية اليوم.", xp: 50 },
+            { id: 3, text: "تحدي الغذاء: استبدل وجبة واحدة اليوم بوجبة نباتية بالكامل.", xp: 100 },
+            { id: 4, text: "تحدي النقل: امشِ لمشوارك القصير اليوم بدلاً من السيارة.", xp: 150 },
+        ];
+
+        const PARTNERS = [
+            { name: "الجمعية العلمية الملكية (RSS)", role: "البحث والتطوير التكنولوجي", desc: "الذراع العلمي الرائد في الأردن. تقود جهود رصد آثار التغير المناخي.", link: "https://www.rss.jo/", icon: "activity", color: "text-blue-400" },
+            { name: "مؤسسة بكلان للتنمية", role: "التمكين المجتمعي والعدالة", desc: "تمكين المجتمعات المحلية الأكثر هشاشة ودعم المبادرات المستدامة.", link: "#", icon: "users", color: "text-emerald-400" },
+            { name: "وزارة البيئة الأردنية", role: "التشريع والسياسات الوطنية", desc: "المظلة الحكومية المعنية بتنفيذ التزامات الأردن الدولية.", link: "https://moenv.gov.jo/", icon: "shield-check", color: "text-slate-300" },
+            { name: "برنامج الأمم المتحدة الإنمائي", role: "الدعم الدولي والمؤسسي", desc: "شريك دولي استراتيجي يدعم الأردن في مشاريع التكيف.", link: "https://www.jo.undp.org/", icon: "globe", color: "text-sky-400" }
+        ];
+
+        const NEWS = [
+            "عاجل: إطلاق الخطة الوطنية المحدثة للتكيف مع التغير المناخي لعام 2026.",
+            "وزارة المياه: تراجع الهطول المطري يؤثر سلباً على السدود.",
+            "مبادرات شبابية تنجح في زراعة أصناف تتحمل الجفاف.",
+            "توسعة مشاريع طاقة الرياح في الطفيلة تسهم بتقليل الانبعاثات.",
+        ];
+
+        // 2. إدارة الحالة
+        let userXp = 0;
+        let challengeDone = false;
+        let currentChallenge = DAILY_CHALLENGES[Math.floor(Math.random() * DAILY_CHALLENGES.length)];
+        let activeFilter = 'all';
+        let quizState = { current: 0, score: 0, showResult: false, questions: [] };
+
+        // 3. دوال التهيئة والعرض
+        function initApp() {
+            // شاشة التحميل (Splash)
+            setTimeout(() => {
+                document.getElementById('splash-screen').style.display = 'none';
+                const mainApp = document.getElementById('main-app');
+                mainApp.classList.remove('hidden');
+                lucide.createIcons(); // تفعيل الأيقونات للمحتوى الذي ظهر
+            }, 4000);
+
+            // شريط الأخبار
+            document.getElementById('news-ticker').innerText = NEWS.join(' ✦ ') + ' ✦ ' + NEWS.join(' ✦ ');
+
+            // العدادات الحية
+            let deadSeaDrop = 0;
+            let carbonEmit = 0;
+            setInterval(() => {
+                deadSeaDrop += 1.2;
+                carbonEmit += 0.95;
+                document.getElementById('dead-sea-val').innerText = deadSeaDrop.toFixed(1);
+                document.getElementById('carbon-val').innerText = carbonEmit.toFixed(2);
+            }, 1000);
+
+            // الانبعاثات
+            const emissionsHtml = EMISSIONS_DATA.map(item => `
+                <div>
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="font-bold text-slate-200 flex items-center gap-2">
+                            <i data-lucide="${item.icon}" class="w-4 h-4 ${item.textColor}"></i> ${item.sector}
+                        </span>
+                        <span class="font-mono font-black text-white">${item.value}%</span>
+                    </div>
+                    <div class="h-4 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full ${item.color} rounded-full" style="width: ${item.value}%;"></div>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('emissions-container').innerHTML = emissionsHtml;
+
+            // الحقائق
+            const factsHtml = JOR_FACTS.map(fact => `
+                <div class="p-6 rounded-[2rem] group relative overflow-hidden glass-card border-t-white/20 border-r-white/10">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl ${fact.gradient} opacity-20 rounded-bl-[100px] transition-all duration-500 group-hover:scale-[2]"></div>
+                    <div class="relative z-10 flex flex-col h-full">
+                        <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 ${fact.color} flex items-center justify-center mb-4">
+                            <i data-lucide="${fact.icon}" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 text-white">${fact.title}</h4>
+                        <div class="text-2xl font-black mb-3 text-transparent bg-clip-text bg-gradient-to-l ${fact.gradient}">${fact.value}</div>
+                        <p class="text-xs leading-relaxed font-medium mt-auto text-slate-400">${fact.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('facts-container').innerHTML = factsHtml;
+
+            // الشركاء
+            const partnersHtml = PARTNERS.map(p => `
+                <div class="group relative p-10 md:p-12 rounded-[3rem] transition-all duration-700 hover:-translate-y-4 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden glass-card border-t-white/20 border-r-white/20">
+                    <div class="absolute top-0 left-0 w-64 h-64 opacity-10 rounded-br-[150px] bg-gradient-to-br from-white to-transparent transition-all duration-1000 group-hover:scale-[3] z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-6 mb-8">
+                            <div class="p-5 rounded-[2rem] bg-white/10 border border-white/20 shadow-inner ${p.color} backdrop-blur-md">
+                                <i data-lucide="${p.icon}" class="w-10 h-10"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl md:text-3xl font-black text-white">${p.name}</h4>
+                                <p class="text-sm font-bold opacity-90 mt-2 ${p.color} uppercase tracking-widest">${p.role}</p>
+                            </div>
+                        </div>
+                        <p class="text-base md:text-lg leading-relaxed mb-10 min-h-[100px] text-slate-400 font-medium">${p.desc}</p>
+                        <a href="${p.link}" target="_blank" class="inline-flex items-center gap-3 font-bold px-8 py-4 rounded-full transition-all border border-white/20 text-white hover:bg-white/10">
+                            زيارة الموقع الرسمي <i data-lucide="share-2" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('partners-container').innerHTML = partnersHtml;
+
+            // التلعيب
+            document.getElementById('challenge-text').innerText = currentChallenge.text;
+            document.getElementById('challenge-xp').innerText = currentChallenge.xp;
+
+            // التهيئة المبدئية
+            renderSolutions();
+            initQuiz();
+        }
+
+        // 4. الدوال التفاعلية
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // --- التلعيب ---
+        function completeChallenge() {
+            if(!challengeDone) {
+                challengeDone = true;
+                userXp += currentChallenge.xp;
+                
+                // تحديث الواجهة
+                document.getElementById('btn-complete-challenge').innerText = 'تم الإنجاز بنجاح';
+                document.getElementById('btn-complete-challenge').className = 'px-8 py-4 rounded-2xl font-black text-lg shrink-0 transition-all bg-white/5 text-emerald-500 border border-emerald-500/30 cursor-not-allowed';
+                document.getElementById('challenge-card').classList.replace('bg-white/5', 'bg-emerald-900/20');
+                document.getElementById('challenge-text').classList.add('text-slate-400', 'line-through');
+                
+                updateLevel();
+            }
+        }
+
+        function updateLevel() {
+            document.getElementById('card-xp').innerText = userXp;
+            document.getElementById('nav-xp').innerText = userXp;
+            
+            let title = 'مبتدئ'; let icon = 'leaf'; let color = 'text-slate-400'; let bg = 'from-slate-500';
+            if(userXp >= 500) { title = 'بطل مناخي'; icon = 'trophy'; color = 'text-amber-400'; bg = 'from-amber-500'; }
+            else if(userXp >= 200) { title = 'مدافع بيئي'; icon = 'shield-check'; color = 'text-emerald-400'; bg = 'from-emerald-500'; }
+            else if(userXp >= 50) { title = 'مبادر'; icon = 'star'; color = 'text-cyan-400'; bg = 'from-cyan-500'; }
+
+            document.getElementById('level-title').innerText = title;
+            document.getElementById('level-icon-main').setAttribute('data-lucide', icon);
+            document.getElementById('nav-level-icon').setAttribute('data-lucide', icon);
+            document.getElementById('nav-level-icon').className = `w-4 h-4 ${color}`;
+            
+            // تحديث الشريط
+            document.getElementById('xp-bar').style.width = Math.min((userXp / 500) * 100, 100) + '%';
+            
+            lucide.createIcons();
+        }
+
+        // --- الحلول ---
+        function renderSolutions() {
+            const categories = ['all', 'مياه', 'طاقة', 'زراعة', 'نقل', 'سياسات', 'نفايات', 'مدن'];
+            
+            // أزرار الفلترة
+            document.getElementById('filter-buttons').innerHTML = categories.map(tab => `
+                <button onclick="filterSolutions('${tab}')" class="px-5 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-300 border ${activeFilter === tab ? 'bg-cyan-500 border-cyan-400 text-slate-900 shadow-[0_0_20px_rgba(6,182,212,0.4)]' : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'}">
+                    ${tab === 'all' ? 'عرض الكل' : tab}
+                </button>
+            `).join('');
+
+            // البطاقات
+            const filtered = activeFilter === 'all' ? SOLUTIONS : SOLUTIONS.filter(s => s.category === activeFilter);
+            document.getElementById('solutions-container').innerHTML = filtered.map(s => `
+                <div class="p-8 rounded-[2.5rem] flex flex-col group glass-card">
+                    <div class="flex justify-between items-start mb-6">
+                        <h4 class="font-bold text-xl text-white group-hover:text-cyan-300 transition-colors">${s.title}</h4>
+                        <span class="text-[10px] font-black px-3 py-1.5 rounded-full uppercase bg-white/10 text-slate-300">${s.category}</span>
+                    </div>
+                    <p class="text-sm mb-8 flex-1 font-medium leading-relaxed text-slate-400">${s.desc}</p>
+                    <div class="flex justify-between items-center text-xs font-bold pt-6 border-t border-white/10">
+                        <span class="text-cyan-400">أثر: ${s.impact}</span>
+                        <span class="text-slate-500">تكلفة: ${s.cost}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterSolutions(cat) {
+            activeFilter = cat;
+            renderSolutions();
+        }
+
+        // --- الحاسبة ---
+        function calculateFootprint() {
+            const transport = Number(document.getElementById('calc-transport').value);
+            const electricity = Number(document.getElementById('calc-electricity').value);
+            const waste = Number(document.getElementById('calc-waste').value);
+            const flights = Number(document.getElementById('calc-flights').value);
+            const dietVal = document.getElementById('calc-diet').value;
+            
+            let dietFactor = dietVal === 'meat' ? 60 : dietVal === 'vegan' ? 15 : 35;
+            const total = (transport * 0.25) + (electricity * 0.6) + (waste * 4) + dietFactor + (flights * 120);
+            
+            const resDiv = document.getElementById('calc-result');
+            resDiv.innerHTML = `
+                <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent"></div>
+                <div class="relative z-10">
+                    <div class="text-sm font-bold text-slate-300 mb-3 uppercase tracking-widest">مؤشر الانبعاث التقديري</div>
+                    <div class="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 mb-3 drop-shadow-sm">${total.toFixed(1)}</div>
+                    <div class="text-xs font-bold text-slate-500 mb-6 uppercase tracking-widest">نقطة انبعاث / شهر</div>
+                    <div class="space-y-3 mt-4 text-xs font-bold">
+                       <div class="flex justify-between text-slate-400 border-b border-white/10 pb-2"><span>المعدل الوطني للأردن:</span> <span>~180 نقطة</span></div>
+                       <div class="flex justify-between text-slate-400 border-b border-white/10 pb-2"><span>المتوسط العالمي:</span> <span>~350 نقطة</span></div>
+                       ${total > 180 ? 
+                         '<div class="text-rose-400 mt-4 pt-2">بصمتك أعلى من المعدل الوطني. حاول التقليل.</div>' : 
+                         '<div class="text-emerald-400 mt-4 pt-2">ممتاز! نمط حياتك يعتبر أفضل من المتوسط. استمر هكذا!</div>'
+                       }
+                    </div>
+                </div>
+            `;
+            resDiv.classList.remove('hidden');
+        }
+
+        // --- الاختبار ---
+        function initQuiz() {
+            // خلط واختيار 3 أسئلة
+            const shuffled = [...QUIZ_BANK].sort(() => 0.5 - Math.random());
+            quizState.questions = shuffled.slice(0, 3);
+            quizState.current = 0;
+            quizState.score = 0;
+            quizState.showResult = false;
+            renderQuiz();
+        }
+
+        function handleQuizAnswer(idx) {
+            const isCorrect = idx === quizState.questions[quizState.current].answer;
+            if(isCorrect) quizState.score++;
+            
+            quizState.current++;
+            if(quizState.current >= quizState.questions.length) {
+                quizState.showResult = true;
+            }
+            renderQuiz();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if(quizState.showResult) {
+                container.innerHTML = `
+                    <div class="text-center space-y-8 py-8 flex-1 flex flex-col justify-center animate-fade-in-up relative z-10">
+                        <div class="w-32 h-32 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-2 border border-emerald-500/40 shadow-[0_0_30px_rgba(16,185,129,0.3)]">
+                            <i data-lucide="check-circle" class="text-emerald-400 w-16 h-16"></i>
+                        </div>
+                        <h4 class="text-4xl font-extrabold text-white">النتيجة النهائية</h4>
+                        <div class="text-2xl text-slate-300 font-medium">حصلت على <span class="font-black text-transparent bg-clip-text bg-gradient-to-l from-purple-400 to-pink-400 text-6xl mx-3 align-middle">${quizState.score}</span> من ${quizState.questions.length}</div>
+                        <p class="text-lg p-4 rounded-2xl bg-white/5 border border-white/10 text-slate-300">
+                            ${quizState.score === quizState.questions.length ? 'أنت خبير بيئي بامتياز!' : 'محاولة جيدة! واصل تصفح الموقع لزيادة حصيلتك المعرفية.'}
+                        </p>
+                        <button onclick="initQuiz()" class="px-10 py-5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl font-black text-lg hover:from-purple-500 hover:to-indigo-500 transition-all shadow-[0_0_20px_rgba(147,51,234,0.4)] mt-6">
+                            العب مرة أخرى (بأسئلة جديدة)
+                        </button>
+                    </div>
+                `;
+            } else {
+                const q = quizState.questions[quizState.current];
+                const dots = quizState.questions.map((_, i) => 
+                    `<div class="w-3 h-3 rounded-full transition-all duration-500 ${i === quizState.current ? 'bg-purple-400 scale-150 shadow-[0_0_10px_rgba(192,132,252,0.8)]' : i < quizState.current ? 'bg-emerald-500' : 'bg-white/20'}"></div>`
+                ).join('');
+
+                container.innerHTML = `
+                    <div class="flex justify-between items-center text-sm mb-2">
+                        <span class="font-bold py-1.5 px-4 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">السؤال ${quizState.current + 1} / ${quizState.questions.length}</span>
+                        <div class="flex gap-2.5">${dots}</div>
+                    </div>
+                    <h4 class="text-2xl md:text-3xl font-extrabold min-h-[5rem] leading-snug text-white drop-shadow-md mt-4">${q.q}</h4>
+                    <div class="space-y-4 mt-8">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="handleQuizAnswer(${idx})" class="w-full text-right p-5 rounded-2xl border transition-all font-bold hover:bg-purple-500/20 hover:border-purple-400 hover:shadow-[0_0_15px_rgba(192,132,252,0.3)] bg-white/5 border-white/10 text-slate-200 text-lg hover:-translate-x-2">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        // تشغيل التطبيق بعد تحميل المستند
+        document.addEventListener('DOMContentLoaded', initApp);
+
+    </script>
+</body>
+</html>
